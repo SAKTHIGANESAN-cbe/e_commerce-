@@ -1,4 +1,31 @@
+import { useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+const navigate =  useNavigate();
+const location = useLocation();
 function Userlogin() {
+  const [logindata,setLogindata] = useState({
+    email : "",
+    password : " "
+  })
+function handlechange(e){
+  e.preventDefault();
+  setLogindata(
+    ...logindata,{
+      [e.target.name]:e.target.value
+    }
+  )
+      
+}
+function handleSubmit(e){
+e.preventDefault();
+try{
+  const response = await API.post("api/auth/login",logindata);
+  if(response.data.success===true){
+    navigate(".dashboard",{staate:response.data.message})
+  }
+
+}catch{}
+}
 
     
     return (  
