@@ -1,9 +1,9 @@
 const User = require("../models/user");
 const getuser = async(req,res )=>{
- try{
+//  try{
 
-    const user = await User.findById(req.params.id);
- }
+//     //const user = await User.findById(req.params.id);
+//  }
 
 
 
